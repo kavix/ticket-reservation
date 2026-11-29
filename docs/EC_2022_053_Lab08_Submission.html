@@ -2,111 +2,91 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Lab Sheet 08 Submission - EC/2022/053</title>
+<title>Lab 08 - EC/2022/053</title>
 <style>
-  @page { size: A4; margin: 16mm 14mm; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.45; }
-  .cover { border: 2px solid #1e3a8a; border-radius: 8px; padding: 24px; margin-bottom: 20px; background: #f8fafc; }
-  .cover h1 { color: #1e3a8a; margin: 0 0 6px 0; font-size: 17pt; }
-  .cover h2 { color: #334155; margin: 0 0 14px 0; font-size: 12.5pt; font-weight: 500; }
-  .meta-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-  .meta-table td { padding: 6px 10px; border: 1px solid #cbd5e1; }
-  .meta-table td:first-child { font-weight: 600; width: 32%; background: #eef2ff; }
-  h2.section { color: #1e3a8a; border-bottom: 2px solid #1e3a8a; padding-bottom: 4px; margin-top: 22px; page-break-after: avoid; }
-  .shot-card { border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 16px; break-inside: avoid; overflow: hidden; }
-  .shot-title { background: #1e293b; color: #f8fafc; font-weight: 600; font-size: 9.5pt; padding: 6px 10px; }
-  .shot-card img { width: 100%; height: auto; display: block; }
-  .code-block { border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; break-inside: avoid; }
-  .file-title { background: #1e293b; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9pt; padding: 5px 10px; border-radius: 5px 5px 0 0; }
-  pre { margin: 0; padding: 8px 10px; background: #f8fafc; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 7.8pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
-  .page-break { page-break-before: always; }
+  @page { size: A4; margin: 11mm 10mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; font-size: 9pt; line-height: 1.35; margin: 0; }
+  .hdr { border: 1.5px solid #1e3a8a; border-radius: 5px; padding: 10px 14px; margin-bottom: 12px; background: #f8fafc; }
+  .hdr h1 { color: #1e3a8a; margin: 0 0 2px 0; font-size: 13pt; }
+  .hdr p { margin: 0 0 8px 0; color: #334155; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  td { padding: 3px 7px; border: 1px solid #cbd5e1; }
+  td.k { font-weight: 600; width: 24%; background: #eef2ff; }
+  a { color: #1d4ed8; text-decoration: none; }
+  h2 { color: #1e3a8a; border-bottom: 1.5px solid #1e3a8a; padding-bottom: 2px; margin: 14px 0 8px 0; font-size: 11pt; page-break-after: avoid; }
+  .shot { border: 1px solid #cbd5e1; border-radius: 4px; margin-bottom: 10px; break-inside: avoid; }
+  .shot-title { background: #1e293b; color: #f8fafc; font-weight: 600; font-size: 8pt; padding: 3px 8px; }
+  .shot img { width: 100%; height: auto; display: block; }
+  .code { border: 1px solid #cbd5e1; border-radius: 4px; margin-bottom: 7px; break-inside: avoid; }
+  .fname { background: #1e293b; color: #f8fafc; font-family: ui-monospace, Menlo, monospace; font-size: 7.5pt; padding: 2px 7px; }
+  pre { margin: 0; padding: 5px 7px; background: #f8fafc; font-family: ui-monospace, Menlo, monospace; font-size: 6.7pt; line-height: 1.25; white-space: pre-wrap; word-break: break-word; }
+  .pb { page-break-before: always; }
 </style>
 </head>
 <body>
 
-<div class="cover">
-  <h1>Department of Statistics &amp; Computer Science — University of Kelaniya</h1>
-  <h2>COSC 32133 / BECS 32263 — Full-Stack Software Development (Lab Sheet 08)</h2>
-  <p><strong>Project:</strong> Secure Ticket Reservation System using Spring Boot 3, Spring Security 6, JWT Authentication &amp; MongoDB</p>
-  <table class="meta-table">
-    <tr><td>Student Name</td><td>K. S. B. Galkotuwa</td></tr>
-    <tr><td>Student ID</td><td>EC/2022/053</td></tr>
-    <tr><td>Course Code</td><td>COSC 32133 / BECS 32263</td></tr>
-    <tr><td>Course Name</td><td>Full-Stack Software Development</td></tr>
-    <tr><td>Submission Date</td><td>November 29, 2026 (Deadline: November 26, 2026)</td></tr>
-    <tr><td>GitHub Repository</td><td>https://github.com/kavix/ticket-reservation</td></tr>
+<div class="hdr">
+  <h1>University of Kelaniya — Dept. of Statistics &amp; Computer Science</h1>
+  <p><strong>COSC 32133 / BECS 32263 — Full-Stack Software Development</strong> | Lab Sheet 08: Secure Ticket Reservation System</p>
+  <table>
+    <tr><td class="k">Name</td><td>K. S. B. Galkotuwa</td><td class="k">Student ID</td><td>EC/2022/053</td></tr>
+    <tr><td class="k">Date</td><td>November 29, 2026</td><td class="k">GitHub Repo</td><td><a href="https://github.com/kavix/ticket-reservation">https://github.com/kavix/ticket-reservation</a></td></tr>
   </table>
 </div>
 
-<h2 class="section">1. Hoppscotch API Testing Screenshots</h2>
-<p>All requests were executed in <strong>Hoppscotch Desktop</strong> against the running Spring Boot 3.2.12 backend on <code>http://localhost:8080</code> connected to MongoDB (<code>ticket_reservation_db</code>).</p>
+<h2>1. Hoppscotch Screenshots (http://localhost:8080)</h2>
 
-        <div class="shot-card">
+        <div class="shot">
           <div class="shot-title">Step 1.1: Register Customer (POST /api/auth/register — 201 Created)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/01_register_customer.png" alt="Step 1.1: Register Customer (POST /api/auth/register — 201 Created)" />
+          <img src="file:///tmp/lab08_compact_shots/01_register_customer.jpg" alt="Step 1.1: Register Customer (POST /api/auth/register — 201 Created)" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 1.2: Login Customer (POST /api/auth/login — 200 OK, JWT Issued)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/02_login_customer.png" alt="Step 1.2: Login Customer (POST /api/auth/login — 200 OK, JWT Issued)" />
+        <div class="shot">
+          <div class="shot-title">Step 1.2: Login Customer (POST /api/auth/login — 200 OK)</div>
+          <img src="file:///tmp/lab08_compact_shots/02_login_customer.jpg" alt="Step 1.2: Login Customer (POST /api/auth/login — 200 OK)" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 1.3: Get Current User (GET /api/auth/me — 200 OK)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/03_auth_me.png" alt="Step 1.3: Get Current User (GET /api/auth/me — 200 OK)" />
+        <div class="shot">
+          <div class="shot-title">Step 2.1: Create Event (POST /api/events — 201 Created, 20 Seats)</div>
+          <img src="file:///tmp/lab08_compact_shots/05_create_event.jpg" alt="Step 2.1: Create Event (POST /api/events — 201 Created, 20 Seats)" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 2.0: Login Organizer (POST /api/auth/login — 200 OK)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/04_login_organizer.png" alt="Step 2.0: Login Organizer (POST /api/auth/login — 200 OK)" />
+        <div class="shot">
+          <div class="shot-title">Step 3.1: Reserve 2 Seats (POST /api/reservations — CONFIRMED)</div>
+          <img src="file:///tmp/lab08_compact_shots/06_reserve_seats.jpg" alt="Step 3.1: Reserve 2 Seats (POST /api/reservations — CONFIRMED)" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 2.1: Organizer Creates Event (POST /api/events — 201 Created, 20 Seats)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/05_create_event.png" alt="Step 2.1: Organizer Creates Event (POST /api/events — 201 Created, 20 Seats)" />
+        <div class="shot">
+          <div class="shot-title">Step 3.2: Event Seats Updated (20 -&gt; 18)</div>
+          <img src="file:///tmp/lab08_compact_shots/07_event_after_reserve.jpg" alt="Step 3.2: Event Seats Updated (20 -&gt; 18)" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 3.1: Customer Reserves 2 Seats (POST /api/reservations — 201 Created, CONFIRMED)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/06_reserve_seats.png" alt="Step 3.1: Customer Reserves 2 Seats (POST /api/reservations — 201 Created, CONFIRMED)" />
+        <div class="shot">
+          <div class="shot-title">Step 3.3: My Reservations (GET /api/reservations/my)</div>
+          <img src="file:///tmp/lab08_compact_shots/08_my_reservations.jpg" alt="Step 3.3: My Reservations (GET /api/reservations/my)" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 3.2: Verify Available Seats Dropped from 20 to 18 (GET /api/events/{id})</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/07_event_after_reserve.png" alt="Step 3.2: Verify Available Seats Dropped from 20 to 18 (GET /api/events/{id})" />
+        <div class="shot">
+          <div class="shot-title">Step 3.4: Cancel Reservation (DELETE /api/reservations/{id})</div>
+          <img src="file:///tmp/lab08_compact_shots/09_cancel_reservation.jpg" alt="Step 3.4: Cancel Reservation (DELETE /api/reservations/{id})" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 3.3: View Customer Reservations (GET /api/reservations/my — 200 OK)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/08_my_reservations.png" alt="Step 3.3: View Customer Reservations (GET /api/reservations/my — 200 OK)" />
+        <div class="shot">
+          <div class="shot-title">Step 3.5: Seats Released Back to 20 (GET /api/events/{id})</div>
+          <img src="file:///tmp/lab08_compact_shots/10_event_after_cancel.jpg" alt="Step 3.5: Seats Released Back to 20 (GET /api/events/{id})" />
         </div>
         
-        <div class="shot-card">
-          <div class="shot-title">Step 3.4: Cancel Reservation (DELETE /api/reservations/{id} — CANCELLED)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/09_cancel_reservation.png" alt="Step 3.4: Cancel Reservation (DELETE /api/reservations/{id} — CANCELLED)" />
-        </div>
-        
-        <div class="shot-card">
-          <div class="shot-title">Step 3.5: Verify Available Seats Released Back to 20 (GET /api/events/{id})</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/10_event_after_cancel.png" alt="Step 3.5: Verify Available Seats Released Back to 20 (GET /api/events/{id})" />
-        </div>
-        
-        <div class="shot-card">
-          <div class="shot-title">Admin: List All Users (GET /api/admin/users — 200 OK)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/11_admin_users.png" alt="Admin: List All Users (GET /api/admin/users — 200 OK)" />
-        </div>
-        
-        <div class="shot-card">
-          <div class="shot-title">Admin: System Statistics (GET /api/admin/stats — 200 OK)</div>
-          <img src="file:///Users/kavix/Desktop/ticket-reservation/docs/screenshots/12_admin_stats.png" alt="Admin: System Statistics (GET /api/admin/stats — 200 OK)" />
+        <div class="shot">
+          <div class="shot-title">Admin Stats (GET /api/admin/stats — 200 OK)</div>
+          <img src="file:///tmp/lab08_compact_shots/12_admin_stats.jpg" alt="Admin Stats (GET /api/admin/stats — 200 OK)" />
         </div>
         
 
-<div class="page-break"></div>
-<h2 class="section">2. Complete Source Code</h2>
+<div class="pb"></div>
+<h2>2. Source Code (<a href="https://github.com/kavix/ticket-reservation">github.com/kavix/ticket-reservation</a>)</h2>
 
-    <div class="code-block">
-      <div class="file-title">pom.xml</div>
+    <div class="code">
+      <div class="fname">pom.xml</div>
       <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
          xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
@@ -205,12 +185,11 @@
         &lt;/plugins&gt;
     &lt;/build&gt;
 
-&lt;/project&gt;
-</code></pre>
+&lt;/project&gt;</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">docker-compose.yml</div>
+    <div class="code">
+      <div class="fname">docker-compose.yml</div>
       <pre><code>services:
   mongodb:
     image: mongo:7
@@ -229,23 +208,21 @@
       retries: 5
 
 volumes:
-  mongodb_data:
-</code></pre>
+  mongodb_data:</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/resources/application.properties</div>
+    <div class="code">
+      <div class="fname">src/main/resources/application.properties</div>
       <pre><code>spring.application.name=ticket-reservation
 spring.data.mongodb.uri=mongodb://localhost:27017/ticket_reservation_db
 spring.data.mongodb.auto-index-creation=true
 # secret must be 48-63 characters so that HS384 is used
 app.jwt.secret=TicketReservationLab08SecretKeyForHS384Sign!!!!!
-app.jwt.expiration-ms=3600000
-</code></pre>
+app.jwt.expiration-ms=3600000</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/TicketReservationApplication.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/TicketReservationApplication.java</div>
       <pre><code>package com.example.ticketreservation;
 
 import org.springframework.boot.SpringApplication;
@@ -258,12 +235,11 @@ public class TicketReservationApplication {
         SpringApplication.run(TicketReservationApplication.class, args);
     }
 
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/config/DataLoader.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/config/DataLoader.java</div>
       <pre><code>package com.example.ticketreservation.config;
 
 import com.example.ticketreservation.model.AppUser;
@@ -340,12 +316,11 @@ public class DataLoader implements CommandLineRunner {
             }
         }
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/controller/AdminController.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/controller/AdminController.java</div>
       <pre><code>package com.example.ticketreservation.controller;
 
 import com.example.ticketreservation.dto.StatsResponse;
@@ -379,12 +354,11 @@ public class AdminController {
     public ResponseEntity&lt;StatsResponse&gt; getStats() {
         return ResponseEntity.ok(adminService.getStats());
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/controller/AuthController.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/controller/AuthController.java</div>
       <pre><code>package com.example.ticketreservation.controller;
 
 import com.example.ticketreservation.dto.AuthResponse;
@@ -426,12 +400,11 @@ public class AuthController {
     public ResponseEntity&lt;UserResponse&gt; me(Authentication authentication) {
         return ResponseEntity.ok(authService.me(authentication.getName()));
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/controller/EventController.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/controller/EventController.java</div>
       <pre><code>package com.example.ticketreservation.controller;
 
 import com.example.ticketreservation.dto.EventRequest;
@@ -510,12 +483,11 @@ public class EventController {
         return authentication.getAuthorities().stream()
                 .anyMatch(a -&gt; &quot;ROLE_ADMIN&quot;.equals(a.getAuthority()));
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/controller/ReservationController.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/controller/ReservationController.java</div>
       <pre><code>package com.example.ticketreservation.controller;
 
 import com.example.ticketreservation.dto.ReservationRequest;
@@ -583,12 +555,11 @@ public class ReservationController {
         return authentication.getAuthorities().stream()
                 .anyMatch(a -&gt; &quot;ROLE_ADMIN&quot;.equals(a.getAuthority()));
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/AuthResponse.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/AuthResponse.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import com.example.ticketreservation.model.Role;
@@ -601,12 +572,11 @@ public record AuthResponse(
         String fullName,
         Role role
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/ErrorResponse.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/ErrorResponse.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import java.time.Instant;
@@ -618,12 +588,11 @@ public record ErrorResponse(
         String message,
         String path
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/EventRequest.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/EventRequest.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import jakarta.validation.constraints.DecimalMin;
@@ -655,12 +624,11 @@ public record EventRequest(
         @DecimalMin(value = &quot;0.0&quot;, message = &quot;Ticket price cannot be negative&quot;)
         BigDecimal ticketPrice
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/EventResponse.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/EventResponse.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import java.math.BigDecimal;
@@ -678,12 +646,11 @@ public record EventResponse(
         String organizerId,
         String organizerUsername
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/LoginRequest.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/LoginRequest.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import jakarta.validation.constraints.NotBlank;
@@ -695,12 +662,11 @@ public record LoginRequest(
         @NotBlank(message = &quot;Password is required&quot;)
         String password
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/RegisterRequest.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/RegisterRequest.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import com.example.ticketreservation.model.Role;
@@ -720,12 +686,11 @@ public record RegisterRequest(
 
         Role role
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/ReservationRequest.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/ReservationRequest.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import jakarta.validation.constraints.Max;
@@ -740,12 +705,11 @@ public record ReservationRequest(
         @Max(value = 10, message = &quot;Cannot reserve more than 10 seats at once&quot;)
         int seats
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/ReservationResponse.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/ReservationResponse.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import com.example.ticketreservation.model.ReservationStatus;
@@ -765,12 +729,11 @@ public record ReservationResponse(
         ReservationStatus status,
         Instant createdAt
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/StatsResponse.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/StatsResponse.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import java.math.BigDecimal;
@@ -783,12 +746,11 @@ public record StatsResponse(
         long totalTicketsSold,
         BigDecimal totalRevenue
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/dto/UserResponse.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/dto/UserResponse.java</div>
       <pre><code>package com.example.ticketreservation.dto;
 
 import com.example.ticketreservation.model.Role;
@@ -799,12 +761,11 @@ public record UserResponse(
         String fullName,
         Role role
 ) {
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/exception/ApiException.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/exception/ApiException.java</div>
       <pre><code>package com.example.ticketreservation.exception;
 
 import lombok.Getter;
@@ -819,12 +780,11 @@ public class ApiException extends RuntimeException {
         super(message);
         this.status = status;
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/exception/GlobalExceptionHandler.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/exception/GlobalExceptionHandler.java</div>
       <pre><code>package com.example.ticketreservation.exception;
 
 import com.example.ticketreservation.dto.ErrorResponse;
@@ -893,12 +853,11 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(status).body(body);
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/model/AppUser.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/model/AppUser.java</div>
       <pre><code>package com.example.ticketreservation.model;
 
 import lombok.AllArgsConstructor;
@@ -932,12 +891,11 @@ public class AppUser {
 
     @Builder.Default
     private Instant createdAt = Instant.now();
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/model/Event.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/model/Event.java</div>
       <pre><code>package com.example.ticketreservation.model;
 
 import lombok.AllArgsConstructor;
@@ -977,12 +935,11 @@ public class Event {
     private String organizerId;
 
     private String organizerUsername;
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/model/Reservation.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/model/Reservation.java</div>
       <pre><code>package com.example.ticketreservation.model;
 
 import lombok.AllArgsConstructor;
@@ -1025,35 +982,32 @@ public class Reservation {
 
     @Builder.Default
     private Instant createdAt = Instant.now();
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/model/ReservationStatus.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/model/ReservationStatus.java</div>
       <pre><code>package com.example.ticketreservation.model;
 
 public enum ReservationStatus {
     CONFIRMED,
     CANCELLED
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/model/Role.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/model/Role.java</div>
       <pre><code>package com.example.ticketreservation.model;
 
 public enum Role {
     ADMIN,
     ORGANIZER,
     CUSTOMER
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/repository/EventRepository.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/repository/EventRepository.java</div>
       <pre><code>package com.example.ticketreservation.repository;
 
 import com.example.ticketreservation.model.Event;
@@ -1066,12 +1020,11 @@ public interface EventRepository extends MongoRepository&lt;Event, String&gt; {
     List&lt;Event&gt; findByNameContainingIgnoreCase(String name);
 
     List&lt;Event&gt; findByOrganizerId(String organizerId);
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/repository/ReservationRepository.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/repository/ReservationRepository.java</div>
       <pre><code>package com.example.ticketreservation.repository;
 
 import com.example.ticketreservation.model.Reservation;
@@ -1089,12 +1042,11 @@ public interface ReservationRepository extends MongoRepository&lt;Reservation, S
     List&lt;Reservation&gt; findByEventIdIn(List&lt;String&gt; eventIds);
 
     boolean existsByEventIdAndStatus(String eventId, ReservationStatus status);
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/repository/UserRepository.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/repository/UserRepository.java</div>
       <pre><code>package com.example.ticketreservation.repository;
 
 import com.example.ticketreservation.model.AppUser;
@@ -1107,12 +1059,11 @@ public interface UserRepository extends MongoRepository&lt;AppUser, String&gt; {
     Optional&lt;AppUser&gt; findByUsername(String username);
 
     boolean existsByUsername(String username);
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/security/CustomUserDetailsService.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/security/CustomUserDetailsService.java</div>
       <pre><code>package com.example.ticketreservation.security;
 
 import com.example.ticketreservation.model.AppUser;
@@ -1144,12 +1095,11 @@ public class CustomUserDetailsService implements UserDetailsService {
                 List.of(new SimpleGrantedAuthority(&quot;ROLE_&quot; + appUser.getRole().name()))
         );
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/security/ErrorResponseWriter.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/security/ErrorResponseWriter.java</div>
       <pre><code>package com.example.ticketreservation.security;
 
 import com.example.ticketreservation.dto.ErrorResponse;
@@ -1188,12 +1138,11 @@ public class ErrorResponseWriter {
         );
         objectMapper.writeValue(response.getOutputStream(), body);
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/security/JsonAccessDeniedHandler.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/security/JsonAccessDeniedHandler.java</div>
       <pre><code>package com.example.ticketreservation.security;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -1225,12 +1174,11 @@ public class JsonAccessDeniedHandler implements AccessDeniedHandler {
                 &quot;You do not have permission to access this resource&quot;
         );
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/security/JsonAuthenticationEntryPoint.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/security/JsonAuthenticationEntryPoint.java</div>
       <pre><code>package com.example.ticketreservation.security;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -1262,12 +1210,11 @@ public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
                 &quot;Authentication required or invalid JWT token&quot;
         );
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/security/JwtAuthenticationFilter.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/security/JwtAuthenticationFilter.java</div>
       <pre><code>package com.example.ticketreservation.security;
 
 import jakarta.servlet.FilterChain;
@@ -1324,12 +1271,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         filterChain.doFilter(request, response);
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/security/JwtService.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/security/JwtService.java</div>
       <pre><code>package com.example.ticketreservation.security;
 
 import io.jsonwebtoken.Claims;
@@ -1399,12 +1345,11 @@ public class JwtService {
                 .parseClaimsJws(token)
                 .getBody();
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/security/SecurityConfig.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/security/SecurityConfig.java</div>
       <pre><code>package com.example.ticketreservation.security;
 
 import lombok.RequiredArgsConstructor;
@@ -1471,12 +1416,11 @@ public class SecurityConfig {
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/service/AdminService.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/service/AdminService.java</div>
       <pre><code>package com.example.ticketreservation.service;
 
 import com.example.ticketreservation.dto.StatsResponse;
@@ -1525,12 +1469,11 @@ public class AdminService {
                 totalRevenue
         );
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/service/AuthService.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/service/AuthService.java</div>
       <pre><code>package com.example.ticketreservation.service;
 
 import com.example.ticketreservation.dto.AuthResponse;
@@ -1627,12 +1570,11 @@ public class AuthService {
     private UserResponse toUserResponse(AppUser user) {
         return new UserResponse(user.getId(), user.getUsername(), user.getFullName(), user.getRole());
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/service/EventService.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/service/EventService.java</div>
       <pre><code>package com.example.ticketreservation.service;
 
 import com.example.ticketreservation.dto.EventRequest;
@@ -1781,12 +1723,11 @@ public class EventService {
                 event.getOrganizerUsername()
         );
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
-    <div class="code-block">
-      <div class="file-title">src/main/java/com/example/ticketreservation/service/ReservationService.java</div>
+    <div class="code">
+      <div class="fname">src/main/java/com/example/ticketreservation/service/ReservationService.java</div>
       <pre><code>package com.example.ticketreservation.service;
 
 import com.example.ticketreservation.dto.ReservationRequest;
@@ -1909,8 +1850,7 @@ public class ReservationService {
                 reservation.getCreatedAt()
         );
     }
-}
-</code></pre>
+}</code></pre>
     </div>
     
 
