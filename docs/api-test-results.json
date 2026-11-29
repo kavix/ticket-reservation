@@ -1,0 +1,170 @@
+{
+  "results": {
+    "1_register": [
+      201,
+      {
+        "id": "6b0c30c38ecfbb6763870e1f",
+        "username": "EC/2022/053",
+        "fullName": "K. S. B. Galkotuwa",
+        "role": "CUSTOMER"
+      }
+    ],
+    "2_login_customer": [
+      200,
+      {
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs",
+        "tokenType": "Bearer",
+        "expiresInMs": 3600000,
+        "username": "EC/2022/053",
+        "fullName": "K. S. B. Galkotuwa",
+        "role": "CUSTOMER"
+      }
+    ],
+    "3_auth_me": [
+      200,
+      {
+        "id": "6b0c30c38ecfbb6763870e1f",
+        "username": "EC/2022/053",
+        "fullName": "K. S. B. Galkotuwa",
+        "role": "CUSTOMER"
+      }
+    ],
+    "4_create_event": [
+      201,
+      {
+        "id": "6b0c30c48ecfbb6763870e20",
+        "name": "K. S. B. Galkotuwa Concert",
+        "description": "Lab 08 event",
+        "venue": "Colombo",
+        "eventDate": "2030-12-31T18:00:00",
+        "totalSeats": 20,
+        "availableSeats": 20,
+        "ticketPrice": 1000,
+        "organizerId": "6b0c302f8ecfbb6763870e1b",
+        "organizerUsername": "organizer"
+      }
+    ],
+    "5_reserve_seats": [
+      201,
+      {
+        "id": "6b0c30c48ecfbb6763870e21",
+        "reservationCode": "TKT-1CB7A4A7",
+        "eventId": "6b0c30c48ecfbb6763870e20",
+        "eventName": "K. S. B. Galkotuwa Concert",
+        "customerId": "6b0c30c38ecfbb6763870e1f",
+        "customerUsername": "EC/2022/053",
+        "seats": 2,
+        "totalAmount": 2000,
+        "status": "CONFIRMED",
+        "createdAt": "2026-11-29T14:03:48.107252Z"
+      }
+    ],
+    "6_get_event_after_reserve": [
+      200,
+      {
+        "id": "6b0c30c48ecfbb6763870e20",
+        "name": "K. S. B. Galkotuwa Concert",
+        "description": "Lab 08 event",
+        "venue": "Colombo",
+        "eventDate": "2030-12-31T18:00:00",
+        "totalSeats": 20,
+        "availableSeats": 18,
+        "ticketPrice": 1000,
+        "organizerId": "6b0c302f8ecfbb6763870e1b",
+        "organizerUsername": "organizer"
+      }
+    ],
+    "7_my_reservations": [
+      200,
+      [
+        {
+          "id": "6b0c30c48ecfbb6763870e21",
+          "reservationCode": "TKT-1CB7A4A7",
+          "eventId": "6b0c30c48ecfbb6763870e20",
+          "eventName": "K. S. B. Galkotuwa Concert",
+          "customerId": "6b0c30c38ecfbb6763870e1f",
+          "customerUsername": "EC/2022/053",
+          "seats": 2,
+          "totalAmount": 2000,
+          "status": "CONFIRMED",
+          "createdAt": "2026-11-29T14:03:48.107Z"
+        }
+      ]
+    ],
+    "8_cancel_reservation": [
+      200,
+      {
+        "id": "6b0c30c48ecfbb6763870e21",
+        "reservationCode": "TKT-1CB7A4A7",
+        "eventId": "6b0c30c48ecfbb6763870e20",
+        "eventName": "K. S. B. Galkotuwa Concert",
+        "customerId": "6b0c30c38ecfbb6763870e1f",
+        "customerUsername": "EC/2022/053",
+        "seats": 2,
+        "totalAmount": 2000,
+        "status": "CANCELLED",
+        "createdAt": "2026-11-29T14:03:48.107Z"
+      }
+    ],
+    "9_get_event_after_cancel": [
+      200,
+      {
+        "id": "6b0c30c48ecfbb6763870e20",
+        "name": "K. S. B. Galkotuwa Concert",
+        "description": "Lab 08 event",
+        "venue": "Colombo",
+        "eventDate": "2030-12-31T18:00:00",
+        "totalSeats": 20,
+        "availableSeats": 20,
+        "ticketPrice": 1000,
+        "organizerId": "6b0c302f8ecfbb6763870e1b",
+        "organizerUsername": "organizer"
+      }
+    ],
+    "10_admin_users": [
+      200,
+      [
+        {
+          "id": "6b0c302f8ecfbb6763870e1a",
+          "username": "admin",
+          "fullName": "System Administrator",
+          "role": "ADMIN"
+        },
+        {
+          "id": "6b0c302f8ecfbb6763870e1b",
+          "username": "organizer",
+          "fullName": "Event Organizer",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "6b0c302f8ecfbb6763870e1c",
+          "username": "customer",
+          "fullName": "Default Customer",
+          "role": "CUSTOMER"
+        },
+        {
+          "id": "6b0c30c38ecfbb6763870e1f",
+          "username": "EC/2022/053",
+          "fullName": "K. S. B. Galkotuwa",
+          "role": "CUSTOMER"
+        }
+      ]
+    ],
+    "11_admin_stats": [
+      200,
+      {
+        "totalUsers": 4,
+        "totalEvents": 3,
+        "totalReservations": 1,
+        "confirmedReservations": 0,
+        "totalTicketsSold": 0,
+        "totalRevenue": 0
+      }
+    ]
+  },
+  "cust_token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs",
+  "org_token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiT1JHQU5JWkVSIiwic3ViIjoib3JnYW5pemVyIiwiaWF0IjoxNzk1OTYxMDI4LCJleHAiOjE3OTU5NjQ2Mjh9.dSu2RUVuHOTNa9YM9m_Q1PqJhTfmq-65Hgv-IeVrfdLtbcV0SxDcwnst313y_DjI",
+  "admin_token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NTk2MTAyOCwiZXhwIjoxNzk1OTY0NjI4fQ._kjMDSSNiTemqBKksV4ONpdS0dfQeyl7ef2jVdD16t2cShni842ENCD1G1SwLGo9",
+  "event_id": "6b0c30c48ecfbb6763870e20",
+  "res_id": "6b0c30c48ecfbb6763870e21"
+}

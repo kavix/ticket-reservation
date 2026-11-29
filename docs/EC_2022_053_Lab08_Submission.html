@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lab Sheet 08 Submission - EC/2022/053</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.45; }
+  .cover { border: 2px solid #1e3a8a; border-radius: 8px; padding: 24px; margin-bottom: 24px; background: #f8fafc; }
+  .cover h1 { color: #1e3a8a; margin: 0 0 6px 0; font-size: 18pt; }
+  .cover h2 { color: #334155; margin: 0 0 16px 0; font-size: 13pt; font-weight: 500; }
+  .meta-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .meta-table td { padding: 6px 10px; border: 1px solid #cbd5e1; }
+  .meta-table td:first-child { font-weight: 600; width: 32%; background: #eef2ff; }
+  h2.section { color: #1e3a8a; border-bottom: 2px solid #1e3a8a; padding-bottom: 4px; margin-top: 24px; page-break-after: avoid; }
+  .api-card { border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; break-inside: avoid; }
+  .api-header { background: #f1f5f9; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; }
+  .badge { background: #16a34a; color: white; font-size: 8.5pt; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .api-endpoint { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9pt; padding: 5px 10px; background: #fafafa; border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+  .code-block { border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; break-inside: avoid; }
+  .file-title { background: #1e293b; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9pt; padding: 5px 10px; border-radius: 5px 5px 0 0; }
+  pre { margin: 0; padding: 8px 10px; background: #f8fafc; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Department of Statistics &amp; Computer Science — University of Kelaniya</h1>
+  <h2>COSC 32133 / BECS 32263 — Full-Stack Software Development (Lab Sheet 08)</h2>
+  <p><strong>Project:</strong> Secure Ticket Reservation System using Spring Boot 3, Spring Security 6, JWT Authentication &amp; MongoDB</p>
+  <table class="meta-table">
+    <tr><td>Student Name</td><td>K. S. B. Galkotuwa</td></tr>
+    <tr><td>Student ID</td><td>EC/2022/053</td></tr>
+    <tr><td>Course Code</td><td>COSC 32133 / BECS 32263</td></tr>
+    <tr><td>Course Name</td><td>Full-Stack Software Development</td></tr>
+    <tr><td>Submission Date</td><td>November 29, 2026 (Deadline: November 26, 2026)</td></tr>
+    <tr><td>GitHub Repository</td><td>https://github.com/kavix/ticket-reservation</td></tr>
+  </table>
+</div>
+
+<h2 class="section">1. Live API Execution &amp; Verification Results</h2>
+<p>All endpoints were executed against the running Spring Boot 3.2.12 backend on <code>http://localhost:8080</code> connected to MongoDB (<code>ticket_reservation_db</code>).</p>
+
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 1.1: Register Customer</strong>
+        <span class="badge">HTTP 201</span>
+      </div>
+      <div class="api-endpoint">POST http://localhost:8080/api/auth/register</div>
+      <pre><code>{
+  &quot;id&quot;: &quot;6b0c30c38ecfbb6763870e1f&quot;,
+  &quot;username&quot;: &quot;EC/2022/053&quot;,
+  &quot;fullName&quot;: &quot;K. S. B. Galkotuwa&quot;,
+  &quot;role&quot;: &quot;CUSTOMER&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 1.2: Login Customer</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">POST http://localhost:8080/api/auth/login</div>
+      <pre><code>{
+  &quot;token&quot;: &quot;eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs&quot;,
+  &quot;tokenType&quot;: &quot;Bearer&quot;,
+  &quot;expiresInMs&quot;: 3600000,
+  &quot;username&quot;: &quot;EC/2022/053&quot;,
+  &quot;fullName&quot;: &quot;K. S. B. Galkotuwa&quot;,
+  &quot;role&quot;: &quot;CUSTOMER&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 1.3: Current Authenticated User</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">GET http://localhost:8080/api/auth/me</div>
+      <pre><code>{
+  &quot;id&quot;: &quot;6b0c30c38ecfbb6763870e1f&quot;,
+  &quot;username&quot;: &quot;EC/2022/053&quot;,
+  &quot;fullName&quot;: &quot;K. S. B. Galkotuwa&quot;,
+  &quot;role&quot;: &quot;CUSTOMER&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 2.1: Organizer Creates Event</strong>
+        <span class="badge">HTTP 201</span>
+      </div>
+      <div class="api-endpoint">POST http://localhost:8080/api/events</div>
+      <pre><code>{
+  &quot;id&quot;: &quot;6b0c30c48ecfbb6763870e20&quot;,
+  &quot;name&quot;: &quot;K. S. B. Galkotuwa Concert&quot;,
+  &quot;description&quot;: &quot;Lab 08 event&quot;,
+  &quot;venue&quot;: &quot;Colombo&quot;,
+  &quot;eventDate&quot;: &quot;2030-12-31T18:00:00&quot;,
+  &quot;totalSeats&quot;: 20,
+  &quot;availableSeats&quot;: 20,
+  &quot;ticketPrice&quot;: 1000,
+  &quot;organizerId&quot;: &quot;6b0c302f8ecfbb6763870e1b&quot;,
+  &quot;organizerUsername&quot;: &quot;organizer&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 3.1: Customer Reserves 2 Seats</strong>
+        <span class="badge">HTTP 201</span>
+      </div>
+      <div class="api-endpoint">POST http://localhost:8080/api/reservations</div>
+      <pre><code>{
+  &quot;id&quot;: &quot;6b0c30c48ecfbb6763870e21&quot;,
+  &quot;reservationCode&quot;: &quot;TKT-1CB7A4A7&quot;,
+  &quot;eventId&quot;: &quot;6b0c30c48ecfbb6763870e20&quot;,
+  &quot;eventName&quot;: &quot;K. S. B. Galkotuwa Concert&quot;,
+  &quot;customerId&quot;: &quot;6b0c30c38ecfbb6763870e1f&quot;,
+  &quot;customerUsername&quot;: &quot;EC/2022/053&quot;,
+  &quot;seats&quot;: 2,
+  &quot;totalAmount&quot;: 2000,
+  &quot;status&quot;: &quot;CONFIRMED&quot;,
+  &quot;createdAt&quot;: &quot;2026-11-29T14:03:48.107252Z&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 3.2: Verify Available Seats Dropped (20 → 18)</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">GET http://localhost:8080/api/events/6b0c30c48ecfbb6763870e20</div>
+      <pre><code>{
+  &quot;id&quot;: &quot;6b0c30c48ecfbb6763870e20&quot;,
+  &quot;name&quot;: &quot;K. S. B. Galkotuwa Concert&quot;,
+  &quot;description&quot;: &quot;Lab 08 event&quot;,
+  &quot;venue&quot;: &quot;Colombo&quot;,
+  &quot;eventDate&quot;: &quot;2030-12-31T18:00:00&quot;,
+  &quot;totalSeats&quot;: 20,
+  &quot;availableSeats&quot;: 18,
+  &quot;ticketPrice&quot;: 1000,
+  &quot;organizerId&quot;: &quot;6b0c302f8ecfbb6763870e1b&quot;,
+  &quot;organizerUsername&quot;: &quot;organizer&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 3.3: View My Reservations (CONFIRMED)</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">GET http://localhost:8080/api/reservations/my</div>
+      <pre><code>[
+  {
+    &quot;id&quot;: &quot;6b0c30c48ecfbb6763870e21&quot;,
+    &quot;reservationCode&quot;: &quot;TKT-1CB7A4A7&quot;,
+    &quot;eventId&quot;: &quot;6b0c30c48ecfbb6763870e20&quot;,
+    &quot;eventName&quot;: &quot;K. S. B. Galkotuwa Concert&quot;,
+    &quot;customerId&quot;: &quot;6b0c30c38ecfbb6763870e1f&quot;,
+    &quot;customerUsername&quot;: &quot;EC/2022/053&quot;,
+    &quot;seats&quot;: 2,
+    &quot;totalAmount&quot;: 2000,
+    &quot;status&quot;: &quot;CONFIRMED&quot;,
+    &quot;createdAt&quot;: &quot;2026-11-29T14:03:48.107Z&quot;
+  }
+]</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 3.4: Cancel Reservation</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">DELETE http://localhost:8080/api/reservations/6b0c30c48ecfbb6763870e21</div>
+      <pre><code>{
+  &quot;id&quot;: &quot;6b0c30c48ecfbb6763870e21&quot;,
+  &quot;reservationCode&quot;: &quot;TKT-1CB7A4A7&quot;,
+  &quot;eventId&quot;: &quot;6b0c30c48ecfbb6763870e20&quot;,
+  &quot;eventName&quot;: &quot;K. S. B. Galkotuwa Concert&quot;,
+  &quot;customerId&quot;: &quot;6b0c30c38ecfbb6763870e1f&quot;,
+  &quot;customerUsername&quot;: &quot;EC/2022/053&quot;,
+  &quot;seats&quot;: 2,
+  &quot;totalAmount&quot;: 2000,
+  &quot;status&quot;: &quot;CANCELLED&quot;,
+  &quot;createdAt&quot;: &quot;2026-11-29T14:03:48.107Z&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Step 3.5: Verify Available Seats Released (18 → 20)</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">GET http://localhost:8080/api/events/6b0c30c48ecfbb6763870e20</div>
+      <pre><code>{
+  &quot;id&quot;: &quot;6b0c30c48ecfbb6763870e20&quot;,
+  &quot;name&quot;: &quot;K. S. B. Galkotuwa Concert&quot;,
+  &quot;description&quot;: &quot;Lab 08 event&quot;,
+  &quot;venue&quot;: &quot;Colombo&quot;,
+  &quot;eventDate&quot;: &quot;2030-12-31T18:00:00&quot;,
+  &quot;totalSeats&quot;: 20,
+  &quot;availableSeats&quot;: 20,
+  &quot;ticketPrice&quot;: 1000,
+  &quot;organizerId&quot;: &quot;6b0c302f8ecfbb6763870e1b&quot;,
+  &quot;organizerUsername&quot;: &quot;organizer&quot;
+}</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Admin: List All Users</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">GET http://localhost:8080/api/admin/users</div>
+      <pre><code>[
+  {
+    &quot;id&quot;: &quot;6b0c302f8ecfbb6763870e1a&quot;,
+    &quot;username&quot;: &quot;admin&quot;,
+    &quot;fullName&quot;: &quot;System Administrator&quot;,
+    &quot;role&quot;: &quot;ADMIN&quot;
+  },
+  {
+    &quot;id&quot;: &quot;6b0c302f8ecfbb6763870e1b&quot;,
+    &quot;username&quot;: &quot;organizer&quot;,
+    &quot;fullName&quot;: &quot;Event Organizer&quot;,
+    &quot;role&quot;: &quot;ORGANIZER&quot;
+  },
+  {
+    &quot;id&quot;: &quot;6b0c302f8ecfbb6763870e1c&quot;,
+    &quot;username&quot;: &quot;customer&quot;,
+    &quot;fullName&quot;: &quot;Default Customer&quot;,
+    &quot;role&quot;: &quot;CUSTOMER&quot;
+  },
+  {
+    &quot;id&quot;: &quot;6b0c30c38ecfbb6763870e1f&quot;,
+    &quot;username&quot;: &quot;EC/2022/053&quot;,
+    &quot;fullName&quot;: &quot;K. S. B. Galkotuwa&quot;,
+    &quot;role&quot;: &quot;CUSTOMER&quot;
+  }
+]</code></pre>
+    </div>
+    
+    <div class="api-card">
+      <div class="api-header">
+        <strong>Admin: System Statistics</strong>
+        <span class="badge">HTTP 200</span>
+      </div>
+      <div class="api-endpoint">GET http://localhost:8080/api/admin/stats</div>
+      <pre><code>{
+  &quot;totalUsers&quot;: 4,
+  &quot;totalEvents&quot;: 3,
+  &quot;totalReservations&quot;: 1,
+  &quot;confirmedReservations&quot;: 0,
+  &quot;totalTicketsSold&quot;: 0,
+  &quot;totalRevenue&quot;: 0
+}</code></pre>
+    </div>
+    
+
+<div class="page-break"></div>
+<h2 class="section">2. Complete Source Code</h2>
+
+    <div class="code-block">
+      <div class="file-title">pom.xml</div>
+      <pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;parent&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        &lt;version&gt;3.2.12&lt;/version&gt;
+        &lt;relativePath/&gt;
+    &lt;/parent&gt;
+    &lt;groupId&gt;com.example&lt;/groupId&gt;
+    &lt;artifactId&gt;ticket-reservation&lt;/artifactId&gt;
+    &lt;version&gt;0.0.1-SNAPSHOT&lt;/version&gt;
+    &lt;name&gt;ticket-reservation&lt;/name&gt;
+    &lt;description&gt;Ticket Reservation System&lt;/description&gt;
+
+    &lt;properties&gt;
+        &lt;java.version&gt;17&lt;/java.version&gt;
+    &lt;/properties&gt;
+
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-data-mongodb&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-validation&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-devtools&lt;/artifactId&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+            &lt;optional&gt;true&lt;/optional&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+            &lt;optional&gt;true&lt;/optional&gt;
+        &lt;/dependency&gt;
+
+        &lt;!-- JJWT --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+            &lt;artifactId&gt;jjwt-api&lt;/artifactId&gt;
+            &lt;version&gt;0.11.5&lt;/version&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+            &lt;artifactId&gt;jjwt-impl&lt;/artifactId&gt;
+            &lt;version&gt;0.11.5&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;io.jsonwebtoken&lt;/groupId&gt;
+            &lt;artifactId&gt;jjwt-jackson&lt;/artifactId&gt;
+            &lt;version&gt;0.11.5&lt;/version&gt;
+            &lt;scope&gt;runtime&lt;/scope&gt;
+        &lt;/dependency&gt;
+
+        &lt;!-- Test --&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.security&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-security-test&lt;/artifactId&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+                &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+                &lt;configuration&gt;
+                    &lt;excludes&gt;
+                        &lt;exclude&gt;
+                            &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+                            &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+                        &lt;/exclude&gt;
+                    &lt;/excludes&gt;
+                &lt;/configuration&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+
+&lt;/project&gt;
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">docker-compose.yml</div>
+      <pre><code>services:
+  mongodb:
+    image: mongo:7
+    container_name: ticket-reservation-mongodb
+    restart: unless-stopped
+    ports:
+      - &quot;27017:27017&quot;
+    environment:
+      MONGO_INITDB_DATABASE: ticket_reservation_db
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;mongosh&quot;, &quot;--eval&quot;, &quot;db.adminCommand(&#x27;ping&#x27;)&quot;]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongodb_data:
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/resources/application.properties</div>
+      <pre><code>spring.application.name=ticket-reservation
+spring.data.mongodb.uri=mongodb://localhost:27017/ticket_reservation_db
+spring.data.mongodb.auto-index-creation=true
+# secret must be 48-63 characters so that HS384 is used
+app.jwt.secret=TicketReservationLab08SecretKeyForHS384Sign!!!!!
+app.jwt.expiration-ms=3600000
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/TicketReservationApplication.java</div>
+      <pre><code>package com.example.ticketreservation;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class TicketReservationApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(TicketReservationApplication.class, args);
+    }
+
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/config/DataLoader.java</div>
+      <pre><code>package com.example.ticketreservation.config;
+
+import com.example.ticketreservation.model.AppUser;
+import com.example.ticketreservation.model.Event;
+import com.example.ticketreservation.model.Role;
+import com.example.ticketreservation.repository.EventRepository;
+import com.example.ticketreservation.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Component;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Component
+@RequiredArgsConstructor
+public class DataLoader implements CommandLineRunner {
+
+    private final UserRepository userRepository;
+    private final EventRepository eventRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    @Override
+    public void run(String... args) {
+        if (userRepository.count() == 0) {
+            userRepository.save(AppUser.builder()
+                    .username(&quot;admin&quot;)
+                    .password(passwordEncoder.encode(&quot;admin123&quot;))
+                    .fullName(&quot;System Administrator&quot;)
+                    .role(Role.ADMIN)
+                    .build());
+
+            AppUser organizer = userRepository.save(AppUser.builder()
+                    .username(&quot;organizer&quot;)
+                    .password(passwordEncoder.encode(&quot;organizer123&quot;))
+                    .fullName(&quot;Event Organizer&quot;)
+                    .role(Role.ORGANIZER)
+                    .build());
+
+            userRepository.save(AppUser.builder()
+                    .username(&quot;customer&quot;)
+                    .password(passwordEncoder.encode(&quot;customer123&quot;))
+                    .fullName(&quot;Default Customer&quot;)
+                    .role(Role.CUSTOMER)
+                    .build());
+
+            if (eventRepository.count() == 0) {
+                eventRepository.saveAll(List.of(
+                        Event.builder()
+                                .name(&quot;Kelaniya Tech Summit 2027&quot;)
+                                .description(&quot;Annual technology and software engineering conference&quot;)
+                                .venue(&quot;University of Kelaniya Auditorium&quot;)
+                                .eventDate(LocalDateTime.of(2027, 6, 15, 9, 0))
+                                .totalSeats(100)
+                                .availableSeats(100)
+                                .ticketPrice(new BigDecimal(&quot;1500&quot;))
+                                .organizerId(organizer.getId())
+                                .organizerUsername(organizer.getUsername())
+                                .build(),
+                        Event.builder()
+                                .name(&quot;Colombo Music Fest&quot;)
+                                .description(&quot;Live outdoor music festival&quot;)
+                                .venue(&quot;Viharamahadevi Open Air Theatre, Colombo&quot;)
+                                .eventDate(LocalDateTime.of(2027, 8, 20, 18, 30))
+                                .totalSeats(50)
+                                .availableSeats(50)
+                                .ticketPrice(new BigDecimal(&quot;2500&quot;))
+                                .organizerId(organizer.getId())
+                                .organizerUsername(organizer.getUsername())
+                                .build()
+                ));
+            }
+        }
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/controller/AdminController.java</div>
+      <pre><code>package com.example.ticketreservation.controller;
+
+import com.example.ticketreservation.dto.StatsResponse;
+import com.example.ticketreservation.dto.UserResponse;
+import com.example.ticketreservation.service.AdminService;
+import com.example.ticketreservation.service.AuthService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/admin&quot;)
+@PreAuthorize(&quot;hasRole(&#x27;ADMIN&#x27;)&quot;)
+@RequiredArgsConstructor
+public class AdminController {
+
+    private final AuthService authService;
+    private final AdminService adminService;
+
+    @GetMapping(&quot;/users&quot;)
+    public ResponseEntity&lt;List&lt;UserResponse&gt;&gt; getAllUsers() {
+        return ResponseEntity.ok(authService.listUsers());
+    }
+
+    @GetMapping(&quot;/stats&quot;)
+    public ResponseEntity&lt;StatsResponse&gt; getStats() {
+        return ResponseEntity.ok(adminService.getStats());
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/controller/AuthController.java</div>
+      <pre><code>package com.example.ticketreservation.controller;
+
+import com.example.ticketreservation.dto.AuthResponse;
+import com.example.ticketreservation.dto.LoginRequest;
+import com.example.ticketreservation.dto.RegisterRequest;
+import com.example.ticketreservation.dto.UserResponse;
+import com.example.ticketreservation.service.AuthService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api/auth&quot;)
+@RequiredArgsConstructor
+public class AuthController {
+
+    private final AuthService authService;
+
+    @PostMapping(&quot;/register&quot;)
+    public ResponseEntity&lt;UserResponse&gt; register(@Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
+    }
+
+    @PostMapping(&quot;/login&quot;)
+    public ResponseEntity&lt;AuthResponse&gt; login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
+    }
+
+    @GetMapping(&quot;/me&quot;)
+    @PreAuthorize(&quot;isAuthenticated()&quot;)
+    public ResponseEntity&lt;UserResponse&gt; me(Authentication authentication) {
+        return ResponseEntity.ok(authService.me(authentication.getName()));
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/controller/EventController.java</div>
+      <pre><code>package com.example.ticketreservation.controller;
+
+import com.example.ticketreservation.dto.EventRequest;
+import com.example.ticketreservation.dto.EventResponse;
+import com.example.ticketreservation.service.EventService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/events&quot;)
+@RequiredArgsConstructor
+public class EventController {
+
+    private final EventService eventService;
+
+    @GetMapping
+    @PreAuthorize(&quot;isAuthenticated()&quot;)
+    public ResponseEntity&lt;List&lt;EventResponse&gt;&gt; getAllEvents(
+            @RequestParam(required = false) String search
+    ) {
+        return ResponseEntity.ok(eventService.getAllEvents(search));
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;isAuthenticated()&quot;)
+    public ResponseEntity&lt;EventResponse&gt; getEventById(@PathVariable String id) {
+        return ResponseEntity.ok(eventService.getEventById(id));
+    }
+
+    @PostMapping
+    @PreAuthorize(&quot;hasAnyRole(&#x27;ADMIN&#x27;, &#x27;ORGANIZER&#x27;)&quot;)
+    public ResponseEntity&lt;EventResponse&gt; createEvent(
+            @Valid @RequestBody EventRequest request,
+            Authentication authentication
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(eventService.createEvent(request, authentication.getName()));
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole(&#x27;ADMIN&#x27;, &#x27;ORGANIZER&#x27;)&quot;)
+    public ResponseEntity&lt;EventResponse&gt; updateEvent(
+            @PathVariable String id,
+            @Valid @RequestBody EventRequest request,
+            Authentication authentication
+    ) {
+        boolean isAdmin = hasAdminRole(authentication);
+        return ResponseEntity.ok(
+                eventService.updateEvent(id, request, authentication.getName(), isAdmin)
+        );
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasRole(&#x27;ADMIN&#x27;)&quot;)
+    public ResponseEntity&lt;Void&gt; deleteEvent(@PathVariable String id) {
+        eventService.deleteEvent(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    private boolean hasAdminRole(Authentication authentication) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -&gt; &quot;ROLE_ADMIN&quot;.equals(a.getAuthority()));
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/controller/ReservationController.java</div>
+      <pre><code>package com.example.ticketreservation.controller;
+
+import com.example.ticketreservation.dto.ReservationRequest;
+import com.example.ticketreservation.dto.ReservationResponse;
+import com.example.ticketreservation.service.ReservationService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/reservations&quot;)
+@RequiredArgsConstructor
+public class ReservationController {
+
+    private final ReservationService reservationService;
+
+    @PostMapping
+    @PreAuthorize(&quot;hasRole(&#x27;CUSTOMER&#x27;)&quot;)
+    public ResponseEntity&lt;ReservationResponse&gt; createReservation(
+            @Valid @RequestBody ReservationRequest request,
+            Authentication authentication
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(reservationService.createReservation(request, authentication.getName()));
+    }
+
+    @GetMapping(&quot;/my&quot;)
+    @PreAuthorize(&quot;hasRole(&#x27;CUSTOMER&#x27;)&quot;)
+    public ResponseEntity&lt;List&lt;ReservationResponse&gt;&gt; getMyReservations(Authentication authentication) {
+        return ResponseEntity.ok(reservationService.getMyReservations(authentication.getName()));
+    }
+
+    @GetMapping
+    @PreAuthorize(&quot;hasAnyRole(&#x27;ADMIN&#x27;, &#x27;ORGANIZER&#x27;)&quot;)
+    public ResponseEntity&lt;List&lt;ReservationResponse&gt;&gt; getReservations(Authentication authentication) {
+        boolean isAdmin = hasAdminRole(authentication);
+        return ResponseEntity.ok(reservationService.getReservations(authentication.getName(), isAdmin));
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @PreAuthorize(&quot;hasAnyRole(&#x27;CUSTOMER&#x27;, &#x27;ADMIN&#x27;)&quot;)
+    public ResponseEntity&lt;ReservationResponse&gt; cancelReservation(
+            @PathVariable String id,
+            Authentication authentication
+    ) {
+        boolean isAdmin = hasAdminRole(authentication);
+        return ResponseEntity.ok(
+                reservationService.cancelReservation(id, authentication.getName(), isAdmin)
+        );
+    }
+
+    private boolean hasAdminRole(Authentication authentication) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -&gt; &quot;ROLE_ADMIN&quot;.equals(a.getAuthority()));
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/AuthResponse.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import com.example.ticketreservation.model.Role;
+
+public record AuthResponse(
+        String token,
+        String tokenType,
+        long expiresInMs,
+        String username,
+        String fullName,
+        Role role
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/ErrorResponse.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import java.time.Instant;
+
+public record ErrorResponse(
+        Instant timestamp,
+        int status,
+        String error,
+        String message,
+        String path
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/EventRequest.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record EventRequest(
+        @NotBlank(message = &quot;Event name is required&quot;)
+        String name,
+
+        String description,
+
+        @NotBlank(message = &quot;Venue is required&quot;)
+        String venue,
+
+        @NotNull(message = &quot;Event date is required&quot;)
+        @Future(message = &quot;Event date must be in the future&quot;)
+        LocalDateTime eventDate,
+
+        @Min(value = 1, message = &quot;Total seats must be at least 1&quot;)
+        int totalSeats,
+
+        @NotNull(message = &quot;Ticket price is required&quot;)
+        @DecimalMin(value = &quot;0.0&quot;, message = &quot;Ticket price cannot be negative&quot;)
+        BigDecimal ticketPrice
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/EventResponse.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record EventResponse(
+        String id,
+        String name,
+        String description,
+        String venue,
+        LocalDateTime eventDate,
+        int totalSeats,
+        int availableSeats,
+        BigDecimal ticketPrice,
+        String organizerId,
+        String organizerUsername
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/LoginRequest.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(
+        @NotBlank(message = &quot;Username is required&quot;)
+        String username,
+
+        @NotBlank(message = &quot;Password is required&quot;)
+        String password
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/RegisterRequest.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import com.example.ticketreservation.model.Role;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record RegisterRequest(
+        @NotBlank(message = &quot;Username is required&quot;)
+        String username,
+
+        @NotBlank(message = &quot;Password is required&quot;)
+        @Size(min = 6, message = &quot;Password must be at least 6 characters&quot;)
+        String password,
+
+        @NotBlank(message = &quot;Full name is required&quot;)
+        String fullName,
+
+        Role role
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/ReservationRequest.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+public record ReservationRequest(
+        @NotBlank(message = &quot;Event ID is required&quot;)
+        String eventId,
+
+        @Min(value = 1, message = &quot;Seats must be at least 1&quot;)
+        @Max(value = 10, message = &quot;Cannot reserve more than 10 seats at once&quot;)
+        int seats
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/ReservationResponse.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import com.example.ticketreservation.model.ReservationStatus;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+public record ReservationResponse(
+        String id,
+        String reservationCode,
+        String eventId,
+        String eventName,
+        String customerId,
+        String customerUsername,
+        int seats,
+        BigDecimal totalAmount,
+        ReservationStatus status,
+        Instant createdAt
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/StatsResponse.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import java.math.BigDecimal;
+
+public record StatsResponse(
+        long totalUsers,
+        long totalEvents,
+        long totalReservations,
+        long confirmedReservations,
+        long totalTicketsSold,
+        BigDecimal totalRevenue
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/dto/UserResponse.java</div>
+      <pre><code>package com.example.ticketreservation.dto;
+
+import com.example.ticketreservation.model.Role;
+
+public record UserResponse(
+        String id,
+        String username,
+        String fullName,
+        Role role
+) {
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/exception/ApiException.java</div>
+      <pre><code>package com.example.ticketreservation.exception;
+
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+
+@Getter
+public class ApiException extends RuntimeException {
+
+    private final HttpStatus status;
+
+    public ApiException(HttpStatus status, String message) {
+        super(message);
+        this.status = status;
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/exception/GlobalExceptionHandler.java</div>
+      <pre><code>package com.example.ticketreservation.exception;
+
+import com.example.ticketreservation.dto.ErrorResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.Instant;
+import java.util.stream.Collectors;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleApiException(ApiException ex, HttpServletRequest request) {
+        return buildResponse(ex.getStatus(), ex.getMessage(), request.getRequestURI());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleValidation(MethodArgumentNotValidException ex, HttpServletRequest request) {
+        String message = ex.getBindingResult().getFieldErrors().stream()
+                .map(err -&gt; err.getField() + &quot;: &quot; + err.getDefaultMessage())
+                .collect(Collectors.joining(&quot;; &quot;));
+        return buildResponse(HttpStatus.BAD_REQUEST, message, request.getRequestURI());
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleUnreadable(HttpMessageNotReadableException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.BAD_REQUEST, &quot;Malformed request body or invalid field value&quot;, request.getRequestURI());
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleAuthentication(AuthenticationException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.UNAUTHORIZED, &quot;Invalid username or password&quot;, request.getRequestURI());
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleAccessDenied(AccessDeniedException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.FORBIDDEN, &quot;Access denied&quot;, request.getRequestURI());
+    }
+
+    @ExceptionHandler(DuplicateKeyException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleDuplicateKey(DuplicateKeyException ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.CONFLICT, &quot;Resource already exists&quot;, request.getRequestURI());
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleGeneric(Exception ex, HttpServletRequest request) {
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request.getRequestURI());
+    }
+
+    private ResponseEntity&lt;ErrorResponse&gt; buildResponse(HttpStatus status, String message, String path) {
+        ErrorResponse body = new ErrorResponse(
+                Instant.now(),
+                status.value(),
+                status.getReasonPhrase(),
+                message,
+                path
+        );
+        return ResponseEntity.status(status).body(body);
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/model/AppUser.java</div>
+      <pre><code>package com.example.ticketreservation.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.Instant;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Document(collection = &quot;users&quot;)
+public class AppUser {
+
+    @Id
+    private String id;
+
+    @Indexed(unique = true)
+    private String username;
+
+    private String password;
+
+    private String fullName;
+
+    private Role role;
+
+    @Builder.Default
+    private Instant createdAt = Instant.now();
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/model/Event.java</div>
+      <pre><code>package com.example.ticketreservation.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Document(collection = &quot;events&quot;)
+public class Event {
+
+    @Id
+    private String id;
+
+    private String name;
+
+    private String description;
+
+    private String venue;
+
+    private LocalDateTime eventDate;
+
+    private int totalSeats;
+
+    private int availableSeats;
+
+    private BigDecimal ticketPrice;
+
+    private String organizerId;
+
+    private String organizerUsername;
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/model/Reservation.java</div>
+      <pre><code>package com.example.ticketreservation.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Document(collection = &quot;reservations&quot;)
+public class Reservation {
+
+    @Id
+    private String id;
+
+    @Indexed(unique = true)
+    private String reservationCode;
+
+    private String eventId;
+
+    private String eventName;
+
+    private String customerId;
+
+    private String customerUsername;
+
+    private int seats;
+
+    private BigDecimal totalAmount;
+
+    private ReservationStatus status;
+
+    @Builder.Default
+    private Instant createdAt = Instant.now();
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/model/ReservationStatus.java</div>
+      <pre><code>package com.example.ticketreservation.model;
+
+public enum ReservationStatus {
+    CONFIRMED,
+    CANCELLED
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/model/Role.java</div>
+      <pre><code>package com.example.ticketreservation.model;
+
+public enum Role {
+    ADMIN,
+    ORGANIZER,
+    CUSTOMER
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/repository/EventRepository.java</div>
+      <pre><code>package com.example.ticketreservation.repository;
+
+import com.example.ticketreservation.model.Event;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.List;
+
+public interface EventRepository extends MongoRepository&lt;Event, String&gt; {
+
+    List&lt;Event&gt; findByNameContainingIgnoreCase(String name);
+
+    List&lt;Event&gt; findByOrganizerId(String organizerId);
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/repository/ReservationRepository.java</div>
+      <pre><code>package com.example.ticketreservation.repository;
+
+import com.example.ticketreservation.model.Reservation;
+import com.example.ticketreservation.model.ReservationStatus;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.List;
+
+public interface ReservationRepository extends MongoRepository&lt;Reservation, String&gt; {
+
+    List&lt;Reservation&gt; findByCustomerId(String customerId);
+
+    List&lt;Reservation&gt; findByEventId(String eventId);
+
+    List&lt;Reservation&gt; findByEventIdIn(List&lt;String&gt; eventIds);
+
+    boolean existsByEventIdAndStatus(String eventId, ReservationStatus status);
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/repository/UserRepository.java</div>
+      <pre><code>package com.example.ticketreservation.repository;
+
+import com.example.ticketreservation.model.AppUser;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.Optional;
+
+public interface UserRepository extends MongoRepository&lt;AppUser, String&gt; {
+
+    Optional&lt;AppUser&gt; findByUsername(String username);
+
+    boolean existsByUsername(String username);
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/security/CustomUserDetailsService.java</div>
+      <pre><code>package com.example.ticketreservation.security;
+
+import com.example.ticketreservation.model.AppUser;
+import com.example.ticketreservation.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        AppUser appUser = userRepository.findByUsername(username)
+                .orElseThrow(() -&gt; new UsernameNotFoundException(&quot;User not found: &quot; + username));
+
+        return new User(
+                appUser.getUsername(),
+                appUser.getPassword(),
+                List.of(new SimpleGrantedAuthority(&quot;ROLE_&quot; + appUser.getRole().name()))
+        );
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/security/ErrorResponseWriter.java</div>
+      <pre><code>package com.example.ticketreservation.security;
+
+import com.example.ticketreservation.dto.ErrorResponse;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.time.Instant;
+
+@Component
+@RequiredArgsConstructor
+public class ErrorResponseWriter {
+
+    private final ObjectMapper objectMapper;
+
+    public void write(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            HttpStatus status,
+            String message
+    ) throws IOException {
+        response.setStatus(status.value());
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+
+        ErrorResponse body = new ErrorResponse(
+                Instant.now(),
+                status.value(),
+                status.getReasonPhrase(),
+                message,
+                request.getRequestURI()
+        );
+        objectMapper.writeValue(response.getOutputStream(), body);
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/security/JsonAccessDeniedHandler.java</div>
+      <pre><code>package com.example.ticketreservation.security;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.web.access.AccessDeniedHandler;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+
+@Component
+@RequiredArgsConstructor
+public class JsonAccessDeniedHandler implements AccessDeniedHandler {
+
+    private final ErrorResponseWriter errorResponseWriter;
+
+    @Override
+    public void handle(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            AccessDeniedException accessDeniedException
+    ) throws IOException {
+        errorResponseWriter.write(
+                request,
+                response,
+                HttpStatus.FORBIDDEN,
+                &quot;You do not have permission to access this resource&quot;
+        );
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/security/JsonAuthenticationEntryPoint.java</div>
+      <pre><code>package com.example.ticketreservation.security;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+
+@Component
+@RequiredArgsConstructor
+public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
+
+    private final ErrorResponseWriter errorResponseWriter;
+
+    @Override
+    public void commence(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            AuthenticationException authException
+    ) throws IOException {
+        errorResponseWriter.write(
+                request,
+                response,
+                HttpStatus.UNAUTHORIZED,
+                &quot;Authentication required or invalid JWT token&quot;
+        );
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/security/JwtAuthenticationFilter.java</div>
+      <pre><code>package com.example.ticketreservation.security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final CustomUserDetailsService userDetailsService;
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
+        String authHeader = request.getHeader(&quot;Authorization&quot;);
+        if (authHeader == null || !authHeader.startsWith(&quot;Bearer &quot;)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        String token = authHeader.substring(7);
+        try {
+            String username = jwtService.extractUsername(token);
+            if (username != null &amp;&amp; SecurityContextHolder.getContext().getAuthentication() == null) {
+                UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+                if (jwtService.isTokenValid(token, userDetails)) {
+                    UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                            userDetails,
+                            null,
+                            userDetails.getAuthorities()
+                    );
+                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authToken);
+                }
+            }
+        } catch (Exception ignored) {
+            // Invalid or expired JWT leaves SecurityContext unauthenticated; entry point handles 401
+        }
+
+        filterChain.doFilter(request, response);
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/security/JwtService.java</div>
+      <pre><code>package com.example.ticketreservation.security;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import lombok.Getter;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.util.Date;
+import java.util.Map;
+
+@Service
+public class JwtService {
+
+    private final SecretKey signingKey;
+
+    @Getter
+    private final long expirationMs;
+
+    public JwtService(
+            @Value(&quot;${app.jwt.secret}&quot;) String secret,
+            @Value(&quot;${app.jwt.expiration-ms}&quot;) long expirationMs
+    ) {
+        this.signingKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.expirationMs = expirationMs;
+    }
+
+    public String generateToken(String username, String role) {
+        Date now = new Date();
+        Date expiry = new Date(now.getTime() + expirationMs);
+        return Jwts.builder()
+                .setClaims(Map.of(&quot;role&quot;, role))
+                .setSubject(username)
+                .setIssuedAt(now)
+                .setExpiration(expiry)
+                .signWith(signingKey)
+                .compact();
+    }
+
+    public String extractUsername(String token) {
+        return parseClaims(token).getSubject();
+    }
+
+    public boolean isTokenValid(String token, UserDetails userDetails) {
+        try {
+            Claims claims = parseClaims(token);
+            String username = claims.getSubject();
+            Date expiration = claims.getExpiration();
+            return username != null
+                    &amp;&amp; username.equals(userDetails.getUsername())
+                    &amp;&amp; expiration != null
+                    &amp;&amp; expiration.after(new Date());
+        } catch (JwtException | IllegalArgumentException ex) {
+            return false;
+        }
+    }
+
+    private Claims parseClaims(String token) {
+        return Jwts.parserBuilder()
+                .setSigningKey(signingKey)
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/security/SecurityConfig.java</div>
+      <pre><code>package com.example.ticketreservation.security;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+    private final CustomUserDetailsService userDetailsService;
+    private final JsonAuthenticationEntryPoint authenticationEntryPoint;
+    private final JsonAccessDeniedHandler accessDeniedHandler;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        return http
+                .csrf(AbstractHttpConfigurer::disable)
+                .sessionManagement(session -&gt; session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(ex -&gt; ex
+                        .authenticationEntryPoint(authenticationEntryPoint)
+                        .accessDeniedHandler(accessDeniedHandler)
+                )
+                .authorizeHttpRequests(auth -&gt; auth
+                        .requestMatchers(&quot;/api/auth/register&quot;, &quot;/api/auth/login&quot;).permitAll()
+                        .requestMatchers(&quot;/api/admin/**&quot;).hasRole(&quot;ADMIN&quot;)
+                        .anyRequest().authenticated()
+                )
+                .authenticationProvider(authenticationProvider())
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .build();
+    }
+
+    @Bean
+    public AuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setUserDetailsService(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder());
+        return provider;
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/service/AdminService.java</div>
+      <pre><code>package com.example.ticketreservation.service;
+
+import com.example.ticketreservation.dto.StatsResponse;
+import com.example.ticketreservation.model.Reservation;
+import com.example.ticketreservation.model.ReservationStatus;
+import com.example.ticketreservation.repository.EventRepository;
+import com.example.ticketreservation.repository.ReservationRepository;
+import com.example.ticketreservation.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class AdminService {
+
+    private final UserRepository userRepository;
+    private final EventRepository eventRepository;
+    private final ReservationRepository reservationRepository;
+
+    public StatsResponse getStats() {
+        long totalUsers = userRepository.count();
+        long totalEvents = eventRepository.count();
+        List&lt;Reservation&gt; allReservations = reservationRepository.findAll();
+
+        List&lt;Reservation&gt; confirmed = allReservations.stream()
+                .filter(r -&gt; r.getStatus() == ReservationStatus.CONFIRMED)
+                .toList();
+
+        long totalTicketsSold = confirmed.stream()
+                .mapToLong(Reservation::getSeats)
+                .sum();
+
+        BigDecimal totalRevenue = confirmed.stream()
+                .map(Reservation::getTotalAmount)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        return new StatsResponse(
+                totalUsers,
+                totalEvents,
+                allReservations.size(),
+                confirmed.size(),
+                totalTicketsSold,
+                totalRevenue
+        );
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/service/AuthService.java</div>
+      <pre><code>package com.example.ticketreservation.service;
+
+import com.example.ticketreservation.dto.AuthResponse;
+import com.example.ticketreservation.dto.LoginRequest;
+import com.example.ticketreservation.dto.RegisterRequest;
+import com.example.ticketreservation.dto.UserResponse;
+import com.example.ticketreservation.exception.ApiException;
+import com.example.ticketreservation.model.AppUser;
+import com.example.ticketreservation.model.Role;
+import com.example.ticketreservation.repository.UserRepository;
+import com.example.ticketreservation.security.JwtService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
+
+    public UserResponse register(RegisterRequest request) {
+        Role targetRole = request.role() != null ? request.role() : Role.CUSTOMER;
+
+        if (targetRole != Role.CUSTOMER &amp;&amp; !isCurrentUserAdmin()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, &quot;Only ADMIN can create ADMIN or ORGANIZER accounts&quot;);
+        }
+
+        if (userRepository.existsByUsername(request.username())) {
+            throw new ApiException(HttpStatus.CONFLICT, &quot;Username already exists: &quot; + request.username());
+        }
+
+        AppUser user = AppUser.builder()
+                .username(request.username())
+                .password(passwordEncoder.encode(request.password()))
+                .fullName(request.fullName())
+                .role(targetRole)
+                .build();
+
+        AppUser saved = userRepository.save(user);
+        return toUserResponse(saved);
+    }
+
+    public AuthResponse login(LoginRequest request) {
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(request.username(), request.password())
+        );
+
+        AppUser user = userRepository.findByUsername(request.username())
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.UNAUTHORIZED, &quot;Invalid username or password&quot;));
+
+        String token = jwtService.generateToken(user.getUsername(), user.getRole().name());
+        return new AuthResponse(
+                token,
+                &quot;Bearer&quot;,
+                jwtService.getExpirationMs(),
+                user.getUsername(),
+                user.getFullName(),
+                user.getRole()
+        );
+    }
+
+    public UserResponse me(String username) {
+        AppUser user = userRepository.findByUsername(username)
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.NOT_FOUND, &quot;User not found&quot;));
+        return toUserResponse(user);
+    }
+
+    public List&lt;UserResponse&gt; listUsers() {
+        return userRepository.findAll().stream()
+                .map(this::toUserResponse)
+                .toList();
+    }
+
+    private boolean isCurrentUserAdmin() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated()) {
+            return false;
+        }
+        return auth.getAuthorities().stream()
+                .anyMatch(a -&gt; &quot;ROLE_ADMIN&quot;.equals(a.getAuthority()));
+    }
+
+    private UserResponse toUserResponse(AppUser user) {
+        return new UserResponse(user.getId(), user.getUsername(), user.getFullName(), user.getRole());
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/service/EventService.java</div>
+      <pre><code>package com.example.ticketreservation.service;
+
+import com.example.ticketreservation.dto.EventRequest;
+import com.example.ticketreservation.dto.EventResponse;
+import com.example.ticketreservation.exception.ApiException;
+import com.example.ticketreservation.model.AppUser;
+import com.example.ticketreservation.model.Event;
+import com.example.ticketreservation.model.ReservationStatus;
+import com.example.ticketreservation.repository.EventRepository;
+import com.example.ticketreservation.repository.ReservationRepository;
+import com.example.ticketreservation.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class EventService {
+
+    private final EventRepository eventRepository;
+    private final ReservationRepository reservationRepository;
+    private final UserRepository userRepository;
+    private final MongoTemplate mongoTemplate;
+
+    public List&lt;EventResponse&gt; getAllEvents(String search) {
+        List&lt;Event&gt; events = (search != null &amp;&amp; !search.isBlank())
+                ? eventRepository.findByNameContainingIgnoreCase(search.trim())
+                : eventRepository.findAll();
+        return events.stream().map(this::toResponse).toList();
+    }
+
+    public EventResponse getEventById(String id) {
+        return toResponse(findEventOrThrow(id));
+    }
+
+    public EventResponse createEvent(EventRequest request, String organizerUsername) {
+        AppUser organizer = userRepository.findByUsername(organizerUsername)
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.NOT_FOUND, &quot;Organizer not found&quot;));
+
+        Event event = Event.builder()
+                .name(request.name())
+                .description(request.description())
+                .venue(request.venue())
+                .eventDate(request.eventDate())
+                .totalSeats(request.totalSeats())
+                .availableSeats(request.totalSeats())
+                .ticketPrice(request.ticketPrice())
+                .organizerId(organizer.getId())
+                .organizerUsername(organizer.getUsername())
+                .build();
+
+        return toResponse(eventRepository.save(event));
+    }
+
+    public EventResponse updateEvent(String id, EventRequest request, String username, boolean isAdmin) {
+        Event event = findEventOrThrow(id);
+
+        if (!isAdmin &amp;&amp; !event.getOrganizerUsername().equals(username)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, &quot;You can only edit your own events&quot;);
+        }
+
+        int bookedSeats = event.getTotalSeats() - event.getAvailableSeats();
+        if (request.totalSeats() &lt; bookedSeats) {
+            throw new ApiException(
+                    HttpStatus.BAD_REQUEST,
+                    &quot;Total seats cannot be less than already booked seats (&quot; + bookedSeats + &quot;)&quot;
+            );
+        }
+
+        event.setName(request.name());
+        event.setDescription(request.description());
+        event.setVenue(request.venue());
+        event.setEventDate(request.eventDate());
+        event.setTotalSeats(request.totalSeats());
+        event.setAvailableSeats(request.totalSeats() - bookedSeats);
+        event.setTicketPrice(request.ticketPrice());
+
+        return toResponse(eventRepository.save(event));
+    }
+
+    public void deleteEvent(String id) {
+        Event event = findEventOrThrow(id);
+        if (reservationRepository.existsByEventIdAndStatus(event.getId(), ReservationStatus.CONFIRMED)) {
+            throw new ApiException(HttpStatus.CONFLICT, &quot;Cannot delete event with active reservations&quot;);
+        }
+        eventRepository.delete(event);
+    }
+
+    /**
+     * Atomically decrements availableSeats only if enough seats remain, preventing double-booking.
+     */
+    public Event reserveSeats(String eventId, int seats) {
+        Query query = Query.query(
+                Criteria.where(&quot;_id&quot;).is(eventId).and(&quot;availableSeats&quot;).gte(seats)
+        );
+        Update update = new Update().inc(&quot;availableSeats&quot;, -seats);
+
+        Event updated = mongoTemplate.findAndModify(
+                query,
+                update,
+                FindAndModifyOptions.options().returnNew(true),
+                Event.class
+        );
+
+        if (updated == null) {
+            if (!eventRepository.existsById(eventId)) {
+                throw new ApiException(HttpStatus.NOT_FOUND, &quot;Event not found: &quot; + eventId);
+            }
+            throw new ApiException(HttpStatus.CONFLICT, &quot;Not enough available seats for this event&quot;);
+        }
+        return updated;
+    }
+
+    /**
+     * Atomically releases seats back to the event when a reservation is cancelled.
+     */
+    public void releaseSeats(String eventId, int seats) {
+        Query query = Query.query(Criteria.where(&quot;_id&quot;).is(eventId));
+        Update update = new Update().inc(&quot;availableSeats&quot;, seats);
+        mongoTemplate.updateFirst(query, update, Event.class);
+    }
+
+    private Event findEventOrThrow(String id) {
+        return eventRepository.findById(id)
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.NOT_FOUND, &quot;Event not found: &quot; + id));
+    }
+
+    private EventResponse toResponse(Event event) {
+        return new EventResponse(
+                event.getId(),
+                event.getName(),
+                event.getDescription(),
+                event.getVenue(),
+                event.getEventDate(),
+                event.getTotalSeats(),
+                event.getAvailableSeats(),
+                event.getTicketPrice(),
+                event.getOrganizerId(),
+                event.getOrganizerUsername()
+        );
+    }
+}
+</code></pre>
+    </div>
+    
+    <div class="code-block">
+      <div class="file-title">src/main/java/com/example/ticketreservation/service/ReservationService.java</div>
+      <pre><code>package com.example.ticketreservation.service;
+
+import com.example.ticketreservation.dto.ReservationRequest;
+import com.example.ticketreservation.dto.ReservationResponse;
+import com.example.ticketreservation.exception.ApiException;
+import com.example.ticketreservation.model.AppUser;
+import com.example.ticketreservation.model.Event;
+import com.example.ticketreservation.model.Reservation;
+import com.example.ticketreservation.model.ReservationStatus;
+import com.example.ticketreservation.repository.EventRepository;
+import com.example.ticketreservation.repository.ReservationRepository;
+import com.example.ticketreservation.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class ReservationService {
+
+    private final ReservationRepository reservationRepository;
+    private final EventRepository eventRepository;
+    private final UserRepository userRepository;
+    private final EventService eventService;
+
+    public ReservationResponse createReservation(ReservationRequest request, String customerUsername) {
+        AppUser customer = userRepository.findByUsername(customerUsername)
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.NOT_FOUND, &quot;Customer not found&quot;));
+
+        Event event = eventService.reserveSeats(request.eventId(), request.seats());
+
+        try {
+            Reservation reservation = Reservation.builder()
+                    .reservationCode(generateReservationCode())
+                    .eventId(event.getId())
+                    .eventName(event.getName())
+                    .customerId(customer.getId())
+                    .customerUsername(customer.getUsername())
+                    .seats(request.seats())
+                    .totalAmount(event.getTicketPrice().multiply(BigDecimal.valueOf(request.seats())))
+                    .status(ReservationStatus.CONFIRMED)
+                    .build();
+
+            return toResponse(reservationRepository.save(reservation));
+        } catch (RuntimeException ex) {
+            eventService.releaseSeats(request.eventId(), request.seats());
+            throw ex;
+        }
+    }
+
+    public List&lt;ReservationResponse&gt; getMyReservations(String customerUsername) {
+        AppUser customer = userRepository.findByUsername(customerUsername)
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.NOT_FOUND, &quot;Customer not found&quot;));
+
+        return reservationRepository.findByCustomerId(customer.getId()).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    public List&lt;ReservationResponse&gt; getReservations(String username, boolean isAdmin) {
+        if (isAdmin) {
+            return reservationRepository.findAll().stream()
+                    .map(this::toResponse)
+                    .toList();
+        }
+
+        AppUser organizer = userRepository.findByUsername(username)
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.NOT_FOUND, &quot;Organizer not found&quot;));
+
+        List&lt;String&gt; eventIds = eventRepository.findByOrganizerId(organizer.getId()).stream()
+                .map(Event::getId)
+                .toList();
+
+        if (eventIds.isEmpty()) {
+            return List.of();
+        }
+
+        return reservationRepository.findByEventIdIn(eventIds).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    public ReservationResponse cancelReservation(String id, String username, boolean isAdmin) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -&gt; new ApiException(HttpStatus.NOT_FOUND, &quot;Reservation not found: &quot; + id));
+
+        if (!isAdmin &amp;&amp; !reservation.getCustomerUsername().equals(username)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, &quot;You can only cancel your own reservations&quot;);
+        }
+
+        if (reservation.getStatus() == ReservationStatus.CANCELLED) {
+            throw new ApiException(HttpStatus.CONFLICT, &quot;Reservation is already cancelled&quot;);
+        }
+
+        reservation.setStatus(ReservationStatus.CANCELLED);
+        Reservation saved = reservationRepository.save(reservation);
+        eventService.releaseSeats(reservation.getEventId(), reservation.getSeats());
+        return toResponse(saved);
+    }
+
+    private String generateReservationCode() {
+        return &quot;TKT-&quot; + UUID.randomUUID().toString().replace(&quot;-&quot;, &quot;&quot;).substring(0, 8).toUpperCase();
+    }
+
+    private ReservationResponse toResponse(Reservation reservation) {
+        return new ReservationResponse(
+                reservation.getId(),
+                reservation.getReservationCode(),
+                reservation.getEventId(),
+                reservation.getEventName(),
+                reservation.getCustomerId(),
+                reservation.getCustomerUsername(),
+                reservation.getSeats(),
+                reservation.getTotalAmount(),
+                reservation.getStatus(),
+                reservation.getCreatedAt()
+        );
+    }
+}
+</code></pre>
+    </div>
+    
+
+</body>
+</html>
