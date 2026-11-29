@@ -1,0 +1,260 @@
+{
+  "v": 6,
+  "name": "Lab 08 - Ticket Reservation System",
+  "folders": [],
+  "requests": [
+    {
+      "v": "11",
+      "name": "1.1 Register Customer (EC/2022/053)",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/auth/register",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"username\": \"EC/2022/053\",\n  \"password\": \"EC/2022/053\",\n  \"fullName\": \"K. S. B. Galkotuwa\",\n  \"role\": \"CUSTOMER\"\n}"
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "1.2 Login Customer",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/auth/login",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"username\": \"EC/2022/053\",\n  \"password\": \"EC/2022/053\"\n}"
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "1.3 Get Current User (/api/auth/me)",
+      "method": "GET",
+      "endpoint": "http://localhost:8080/api/auth/me",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "2.1 Login Organizer",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/auth/login",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"username\": \"organizer\",\n  \"password\": \"organizer123\"\n}"
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "2.2 Create Event (Organizer)",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/events",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiT1JHQU5JWkVSIiwic3ViIjoib3JnYW5pemVyIiwiaWF0IjoxNzk1OTYxMDI4LCJleHAiOjE3OTU5NjQ2Mjh9.dSu2RUVuHOTNa9YM9m_Q1PqJhTfmq-65Hgv-IeVrfdLtbcV0SxDcwnst313y_DjI"
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"name\": \"K. S. B. Galkotuwa Concert\",\n  \"description\": \"Lab 08 event\",\n  \"venue\": \"Colombo\",\n  \"eventDate\": \"2030-12-31T18:00:00\",\n  \"totalSeats\": 20,\n  \"ticketPrice\": 1000\n}"
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "3.1 Reserve 2 Seats (Customer)",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/reservations",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs"
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"eventId\": \"6b0c30c48ecfbb6763870e20\",\n  \"seats\": 2\n}"
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "3.2 Get Event Details (Check Seats)",
+      "method": "GET",
+      "endpoint": "http://localhost:8080/api/events/6b0c30c48ecfbb6763870e20",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "3.3 Get My Reservations (Customer)",
+      "method": "GET",
+      "endpoint": "http://localhost:8080/api/reservations/my",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "3.4 Cancel Reservation (Customer)",
+      "method": "DELETE",
+      "endpoint": "http://localhost:8080/api/reservations/6b0c30c48ecfbb6763870e21",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQ1VTVE9NRVIiLCJzdWIiOiJFQy8yMDIyLzA1MyIsImlhdCI6MTc5NTk2MTAyNywiZXhwIjoxNzk1OTY0NjI3fQ.WJippFLilYZCFR5A0ImX_bQHylRMSqLEGqF1tPRaXWV6DabFtqmnhH24c5ab4jhs"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "4.1 Login Admin",
+      "method": "POST",
+      "endpoint": "http://localhost:8080/api/auth/login",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "body": {
+        "contentType": "application/json",
+        "body": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "4.2 Admin Users",
+      "method": "GET",
+      "endpoint": "http://localhost:8080/api/admin/users",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NTk2MTAyOCwiZXhwIjoxNzk1OTY0NjI4fQ._kjMDSSNiTemqBKksV4ONpdS0dfQeyl7ef2jVdD16t2cShni842ENCD1G1SwLGo9"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "responses": {}
+    },
+    {
+      "v": "11",
+      "name": "4.3 Admin Stats",
+      "method": "GET",
+      "endpoint": "http://localhost:8080/api/admin/stats",
+      "params": [],
+      "headers": [],
+      "preRequestScript": "",
+      "testScript": "",
+      "auth": {
+        "authType": "bearer",
+        "authActive": true,
+        "token": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NTk2MTAyOCwiZXhwIjoxNzk1OTY0NjI4fQ._kjMDSSNiTemqBKksV4ONpdS0dfQeyl7ef2jVdD16t2cShni842ENCD1G1SwLGo9"
+      },
+      "body": {
+        "contentType": null,
+        "body": null
+      },
+      "requestVariables": [],
+      "responses": {}
+    }
+  ],
+  "auth": {
+    "authType": "none",
+    "authActive": true
+  },
+  "headers": []
+}
