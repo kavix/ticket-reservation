@@ -20,7 +20,10 @@ Spring Boot 3 + Spring Security 6 + JWT Authentication + MongoDB REST API for La
 
 ## Run Locally
 
-1. Ensure MongoDB is running on `localhost:27017` (or update `spring.data.mongodb.uri` in `src/main/resources/application.properties`).
+1. Start MongoDB using Docker Compose (or use your local MongoDB on `localhost:27017` / Atlas URI in `src/main/resources/application.properties`):
+   ```bash
+   docker compose up -d
+   ```
 2. Start the application:
    ```bash
    mvn spring-boot:run
