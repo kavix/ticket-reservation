@@ -2,6 +2,7 @@ package com.example.ticketreservation.service;
 
 import com.example.ticketreservation.dto.ReservationRequest;
 import com.example.ticketreservation.dto.ReservationResponse;
+import com.example.ticketreservation.dto.ReservationUpdateRequest;
 import com.example.ticketreservation.exception.ApiException;
 import com.example.ticketreservation.model.AppUser;
 import com.example.ticketreservation.model.Event;
@@ -100,6 +101,37 @@ public class ReservationService {
         Reservation saved = reservationRepository.save(reservation);
         eventService.releaseSeats(reservation.getEventId(), reservation.getSeats());
         return toResponse(saved);
+    }
+
+    public ReservationResponse updateReservation(String id, ReservationUpdateRequest request, String username, boolean isAdmin) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Reservation not found: " + id));
+
+        if (!isAdmin && !reservation.getCustomerUsername().equals(username)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "You can only update your own reservations");
+        }
+
+        if (reservation.getStatus() == ReservationStatus.CANCELLED) {
+            throw new ApiException(HttpStatus.CONFLICT, "Cannot update a cancelled reservation");
+        }
+
+        int newSeats = request.getSeats();
+        int diff = newSeats - reservation.getSeats();
+
+        Event event;
+        if (diff > 0) {
+            event = eventService.reserveSeats(reservation.getEventId(), diff);
+        } else if (diff < 0) {
+            eventService.releaseSeats(reservation.getEventId(), -diff);
+            event = eventRepository.findById(reservation.getEventId())
+                    .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Event not found"));
+        } else {
+            return toResponse(reservation);
+        }
+
+        reservation.setSeats(newSeats);
+        reservation.setTotalAmount(event.getTicketPrice().multiply(BigDecimal.valueOf(newSeats)));
+        return toResponse(reservationRepository.save(reservation));
     }
 
     private String generateReservationCode() {

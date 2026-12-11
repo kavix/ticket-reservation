@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketHub — Event Ticket Reservation</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo">🎫</span>
+            <div>
+                <h1>TicketHub</h1>
+                <p class="subtitle">Full-Stack Event Ticketing</p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button id="themeToggle" class="btn btn-ghost" title="Toggle Dark Mode">🌙</button>
+            <div id="userBadge" class="user-badge hidden">
+                <span id="userDisplay"></span>
+                <span id="roleBadge" class="badge"></span>
+                <button id="logoutBtn" class="btn btn-sm btn-danger">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- AUTH VIEW -->
+        <section id="authView" class="card auth-card">
+            <div class="tabs">
+                <button class="tab-btn active" data-auth-tab="login">Login</button>
+                <button class="tab-btn" data-auth-tab="register">Register</button>
+            </div>
+
+            <form id="loginForm" class="form">
+                <h2>Welcome Back</h2>
+                <label>Username
+                    <input type="text" id="loginUsername" required placeholder="Enter username">
+                </label>
+                <label>Password
+                    <input type="password" id="loginPassword" required placeholder="Enter password">
+                </label>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+                <div class="demo-accounts">
+                    <p class="muted">Quick-fill demo accounts:</p>
+                    <div class="demo-btns">
+                        <button type="button" class="btn btn-sm btn-outline" data-demo="customer">Customer</button>
+                        <button type="button" class="btn btn-sm btn-outline" data-demo="organizer">Organizer</button>
+                        <button type="button" class="btn btn-sm btn-outline" data-demo="admin">Admin</button>
+                    </div>
+                </div>
+            </form>
+
+            <form id="registerForm" class="form hidden">
+                <h2>Create Account</h2>
+                <label>Full Name
+                    <input type="text" id="regFullName" required placeholder="e.g. Kavix Perera">
+                </label>
+                <label>Username (or Student No.)
+                    <input type="text" id="regUsername" required placeholder="e.g. EC/2022/053">
+                </label>
+                <label>Password
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Min 6 characters">
+                </label>
+                <button type="submit" class="btn btn-primary btn-block">Register as Customer</button>
+            </form>
+        </section>
+
+        <!-- APP VIEW -->
+        <section id="appView" class="hidden">
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-view="events">Events</button>
+                <button class="nav-btn" data-view="reservations">Reservations</button>
+                <button class="nav-btn admin-only hidden" data-view="admin">Admin</button>
+                <button class="nav-btn" data-view="jwt">JWT Inspector</button>
+            </nav>
+
+            <!-- EVENTS VIEW -->
+            <div id="eventsView" class="view-panel">
+                <div class="toolbar">
+                    <div class="search-box">
+                        <input type="search" id="eventSearch" placeholder="Search events by name or venue...">
+                        <button id="searchBtn" class="btn btn-outline">Search</button>
+                    </div>
+                    <button id="newEventBtn" class="btn btn-primary staff-only hidden">+ Create Event</button>
+                </div>
+                <div id="eventsGrid" class="grid"></div>
+            </div>
+
+            <!-- RESERVATIONS VIEW -->
+            <div id="reservationsView" class="view-panel hidden">
+                <div class="toolbar">
+                    <h2 id="reservationsTitle">My Reservations</h2>
+                    <button id="refreshReservationsBtn" class="btn btn-outline btn-sm">Refresh</button>
+                </div>
+                <div id="reservationsList" class="list"></div>
+            </div>
+
+            <!-- ADMIN VIEW -->
+            <div id="adminView" class="view-panel hidden">
+                <h2>System Statistics</h2>
+                <div id="statsGrid" class="stats-grid"></div>
+
+                <div class="toolbar mt-2">
+                    <h2>User Management</h2>
+                    <button id="refreshUsersBtn" class="btn btn-outline btn-sm">Refresh</button>
+                </div>
+                <div id="usersList" class="list"></div>
+            </div>
+
+            <!-- JWT INSPECTOR VIEW -->
+            <div id="jwtView" class="view-panel hidden">
+                <div class="card">
+                    <h2>JWT Inspector &amp; Tamper Lab</h2>
+                    <p class="muted">Inspect your current Bearer token, or modify the payload and test it against <code>GET /api/events</code> to see why the server rejects tampered tokens.</p>
+                    <label>Raw JWT Token
+                        <textarea id="jwtRaw" rows="3" readonly></textarea>
+                    </label>
+                    <div class="jwt-parts">
+                        <div>
+                            <h3>Header</h3>
+                            <pre id="jwtHeader" class="code-box"></pre>
+                        </div>
+                        <div>
+                            <h3>Payload (Editable for Tamper Test)</h3>
+                            <textarea id="jwtPayloadEdit" rows="6" class="code-input"></textarea>
+                        </div>
+                    </div>
+                    <div class="actions-row">
+                        <button id="tamperTestBtn" class="btn btn-danger">Send Tampered Token to /api/events</button>
+                    </div>
+                    <div id="tamperResult" class="code-box hidden"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL FOR CREATE/EDIT EVENT OR EDIT USER -->
+    <div id="modalBackdrop" class="modal-backdrop hidden">
+        <div class="modal card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal</h3>
+                <button id="modalClose" class="btn btn-ghost btn-sm">✕</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/assets/app.js"></script>
+</body>
+</html>
